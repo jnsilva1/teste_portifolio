@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opção 2: Vitrine por categoria</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        body { background: var(--branco); }
+        section { scroll-margin-top: 64px; }
+        .topo { background: var(--branco); border-bottom: 1px solid var(--borda); }
+        .topo a:hover, .marca { color: var(--roxo); }
+
+        .destaque { background: var(--roxo-claro); padding: 56px 0; }
+        .destaque .container { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+        .destaque h1 { font-size: clamp(2.1rem, 4.5vw, 3.2rem); color: var(--roxo-escuro); }
+        .chamada { font-size: 1.12rem; margin: 14px 0 24px; max-width: 42ch; }
+        .principal { background: var(--branco); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 36px rgb(64 27 156 / 16%); }
+        .principal .texto { display: grid; gap: 8px; justify-items: start; padding: 20px 24px 24px; }
+        .principal h2 { font-size: 1.3rem; }
+        .principal .botao { margin-top: 6px; }
+
+        .cursos { padding-top: 48px; }
+        .cursos > h2 { font-size: 1.9rem; }
+        .filtros { display: flex; gap: 26px; overflow-x: auto; border-bottom: 1px solid var(--borda); margin-top: 16px; scrollbar-width: thin; }
+        .filtros button { flex: none; font: inherit; color: var(--texto-suave); background: none; border: 0; border-bottom: 3px solid transparent; padding: 10px 0; cursor: pointer; }
+        .filtros button:hover { color: var(--roxo); }
+        .filtros button:focus-visible { outline-offset: -3px; }
+        .filtros button span { display: none; }
+        .filtros [aria-pressed="true"] { color: var(--roxo); font-weight: 600; border-color: var(--roxo); }
+
+        .fileira { padding-top: 34px; }
+        .fileira h3 { font-size: 1.25rem; margin-bottom: 14px; }
+        .fileira h3 span { color: var(--texto-suave); font-size: 0.9rem; font-weight: 400; margin-left: 8px; }
+        .trilho { display: grid; grid-auto-flow: column; grid-auto-columns: 262px; gap: 20px; overflow-x: auto; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: #c9bdec transparent; }
+        .trilho.aberto { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); row-gap: 32px; }
+        article { display: flex; flex-direction: column; gap: 6px; }
+        article .capa { border-radius: 10px; margin-bottom: 4px; }
+        article h4 { font-size: 1rem; }
+        .link { color: var(--roxo); font-weight: 600; font-size: 0.92rem; margin-top: auto; align-self: start; }
+
+        .final { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; background: var(--roxo-escuro); color: var(--branco); border-radius: 14px; padding: 40px; margin-top: 56px; }
+        .final h2 { margin-bottom: 10px; }
+        .final p { max-width: 55ch; }
+        .final .botao { margin-top: 16px; }
+        footer { color: var(--texto-suave); text-align: center; padding: 28px; }
+
+        @media (max-width: 760px) {
+            .destaque { padding: 36px 0; }
+            .destaque .container, .final { grid-template-columns: 1fr; gap: 28px; }
+            .final { padding: 28px 22px; }
+            .trilho { grid-auto-columns: 236px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topo">
+        <nav class="container" aria-label="Menu principal">
+            <a class="marca" href="#inicio">Rodrigo Macedo</a>
+            <ul>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="inicio" class="destaque">
+            <div class="container">
+                <div>
+                    <h1>Aprenda IA e programação com Rodrigo Macedo</h1>
+                    <p class="chamada">São <span data-info="total_cursos"></span> cursos na Udemy, de Python e dados a agentes de IA e automação.</p>
+                    <a class="botao" href="#cursos">Ver cursos</a>
+                </div>
+                <div class="principal"></div>
+            </div>
+        </section>
+        <section id="cursos" class="container cursos">
+            <h2>Cursos</h2>
+            <div class="filtros" role="group" aria-label="Filtrar cursos por categoria"></div>
+            <div class="fileiras"></div>
+        </section>
+        <div class="container">
+            <div class="final">
+                <section id="sobre">
+                    <h2>Sobre</h2>
+                    <p>Instrutor na Udemy com <strong data-info="alunos"></strong> alunos e nota média <strong data-info="nota"></strong>, em <strong data-info="avaliacoes"></strong> avaliações.</p>
+                </section>
+                <section id="contato">
+                    <h2>Contato</h2>
+                    <p>Acompanhe as novidades no perfil da Udemy.</p>
+                    <a class="botao claro" data-perfil>Ver perfil na Udemy</a>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer>&copy; 2026 Rodrigo Macedo</footer>
+
+    <script src="dados.js"></script>
+    <script src="base.js"></script>
+    <script>
+        const principal = cursos[0];
+        document.querySelector(".principal").innerHTML = `
+            ${capa(principal)}
+            <div class="texto">
+                <h2>${esc(principal.titulo)}</h2>
+                ${coautores(principal)}
+                ${resumo(principal)}
+                ${link(principal)}
+            </div>`;
+
+        const cartao = (c) => `
+            <article>
+                ${capa(c)}
+                <h4>${esc(c.titulo)}</h4>
+                ${coautores(c)}
+                ${resumo(c)}
+                ${link(c, "link")}
+            </article>`;
+
+        function mostrar(escolhida) {
+            document.querySelector(".fileiras").innerHTML = categorias
+                .filter((cat) => !escolhida || cat === escolhida)
+                .map((cat) => `
+                    <div class="fileira">
+                        <h3>${esc(cat)}<span>${contagem[cat]} ${contagem[cat] === 1 ? "curso" : "cursos"}</span></h3>
+                        <div class="trilho${escolhida ? " aberto" : ""}">
+                            ${cursos.filter((c) => c.categoria === cat).map(cartao).join("")}
+                        </div>
+                    </div>`)
+                .join("");
+        }
+        criarFiltros(mostrar);
+        mostrar(null);
+    </script>
+</body>
+</html>

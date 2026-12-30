@@ -1,0 +1,25 @@
+{
+  "nome": "Rodrigo Macedo",
+  "titulo": "Instrutor GenAI | Especialista LLM | Developer",
+  "descricao": "Desenvolvedor e instrutor de Inteligência Artificial Generativa. Ensina programadores, profissionais de tecnologia e equipes de negócio a usar ferramentas atuais de IA, com aulas práticas baseadas na construção de projetos.",
+  "areas_de_ensino": [
+    { "area": "Ecossistema Claude e agentes de código", "ferramentas": ["Claude Code", "Cowork", "Cursor", "Spec Driven Development (SDD)"] },
+    { "area": "Engenharia de IA Generativa", "ferramentas": ["Python", "OpenAI", "Gemini", "Hugging Face", "LangChain", "LangGraph", "MCP"] },
+    { "area": "Agentes de IA e automação", "ferramentas": ["CrewAI", "LangGraph", "LangChain", "n8n"] },
+    { "area": "LLMs locais e privacidade", "ferramentas": ["Ollama", "LM Studio", "Hugging Face", "RAG", "Embeddings"] },
+    { "area": "Análise de dados com Python", "ferramentas": ["NumPy", "Pandas", "Streamlit"] },
+    { "area": "Desenvolvimento no-code e full-stack", "ferramentas": ["Lovable", "Supabase", "n8n"] }
+  ],
+  "habilidades": ["Claude", "Claude Code", "Artificial Intelligence", "Agents AI", "LLM", "Python"],
+  "foto": "https://img-c.udemycdn.com/user/200_H/11488238_7b17_6.jpg",
+  "foto_local": "perfil/rodrigo-macedo.jpg",
+  "estatisticas": { "nota": 4.6, "avaliacoes": 14869, "alunos": 81958, "total_cursos": 56 },
+  "links": {
+    "udemy": "https://www.udemy.com/user/rodrigomacedo5/",
+    "instagram": "https://www.instagram.com/rodrigocbmacedo",
+    "linkedin": "https://linkedin.com/in/rodrigomacedodev",
+    "youtube": "https://www.youtube.com/@rodrigomacedo9555",
+    "site_pessoal": "https://rcbmdev.github.io/Cursos_portfolio/"
+  },
+  "coletado_em": "2026-12-29"
+}

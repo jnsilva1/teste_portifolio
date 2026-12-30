@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opção 3: Perfil lateral e lista</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        .pagina { display: grid; grid-template-columns: 300px minmax(0, 1fr); }
+
+        .lateral { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 22px; background: var(--roxo-escuro); color: var(--branco); padding: 32px 24px; }
+        .perfil { display: flex; align-items: center; gap: 14px; }
+        .foto { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--roxo-claro); color: var(--roxo); font-size: 1.3rem; font-weight: 700; }
+        .perfil h1 { font-size: 1.3rem; }
+        .perfil p { color: #d8cdf5; font-size: 0.92rem; }
+        .menu { display: flex; gap: 18px; border-bottom: 1px solid rgb(255 255 255 / 20%); padding-bottom: 18px; }
+        .filtros { display: grid; gap: 2px; margin: 0 -12px; }
+        .filtros button { display: flex; justify-content: space-between; font: inherit; color: var(--branco); text-align: left; background: none; border: 0; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+        .filtros button span { color: #d8cdf5; }
+        .filtros button:hover { background: rgb(255 255 255 / 10%); }
+        .filtros [aria-pressed="true"], .filtros [aria-pressed="true"]:hover { background: var(--branco); color: var(--roxo-escuro); font-weight: 600; }
+        .filtros [aria-pressed="true"] span { color: var(--roxo-escuro); }
+        .lateral .botao { text-align: center; margin-top: auto; }
+
+        .conteudo { width: 100%; max-width: 980px; padding: 44px 40px 0; }
+        h2 { font-size: 1.7rem; margin-bottom: 12px; }
+        .numeros { display: flex; flex-wrap: wrap; gap: 14px 44px; margin: 20px 0 44px; }
+        .numeros div { display: flex; flex-direction: column-reverse; }
+        .numeros dt { color: var(--texto-suave); font-size: 0.9rem; }
+        .numeros dd { font-size: 1.7rem; font-weight: 700; color: var(--roxo); line-height: 1.2; }
+
+        article { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 22px; align-items: start; padding: 22px 0; border-top: 1px solid var(--borda); }
+        article .capa { border-radius: 8px; }
+        .texto { display: grid; gap: 6px; }
+        .categoria { color: var(--roxo); font-size: 0.86rem; font-weight: 600; }
+        h3 { font-size: 1.15rem; }
+        .descricao { max-width: 65ch; font-size: 0.95rem; }
+        .linha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 4px; }
+        .linha .botao { padding: 7px 14px; font-size: 0.92rem; }
+        .mais { margin-top: 12px; }
+
+        .contato { border-top: 1px solid var(--borda); margin-top: 44px; padding: 36px 0; }
+        .contato p { margin-bottom: 16px; }
+        footer { color: var(--texto-suave); padding-bottom: 28px; }
+
+        @media (max-width: 860px) {
+            .pagina { display: block; }
+            .lateral { position: static; height: auto; padding: 24px 20px; }
+            .filtros { display: flex; overflow-x: auto; margin: 0 -20px; padding: 0 20px 4px; }
+            .filtros button { flex: none; gap: 8px; }
+            .lateral .botao { display: none; }
+            .conteudo { padding: 32px 20px 0; }
+        }
+        @media (max-width: 560px) {
+            article { grid-template-columns: 1fr; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="pagina">
+        <header class="lateral">
+            <div class="perfil">
+                <div class="foto" aria-hidden="true">RM</div>
+                <div>
+                    <h1>Rodrigo Macedo</h1>
+                    <p>Instrutor na Udemy</p>
+                </div>
+            </div>
+            <nav class="menu" aria-label="Menu principal">
+                <a href="#sobre">Sobre</a>
+                <a href="#cursos">Cursos</a>
+                <a href="#contato">Contato</a>
+            </nav>
+            <div class="filtros" role="group" aria-label="Filtrar cursos por categoria"></div>
+            <a class="botao claro" data-perfil>Ver perfil na Udemy</a>
+        </header>
+        <main class="conteudo">
+            <section id="sobre">
+                <h2>Sobre</h2>
+                <p>Cursos de IA, automação, Python e dados na Udemy.</p>
+                <dl class="numeros">
+                    <div><dt>cursos</dt><dd data-info="total_cursos"></dd></div>
+                    <div><dt>alunos</dt><dd data-info="alunos"></dd></div>
+                    <div><dt>nota média</dt><dd data-info="nota"></dd></div>
+                    <div><dt>avaliações</dt><dd data-info="avaliacoes"></dd></div>
+                </dl>
+            </section>
+            <section id="cursos">
+                <h2>Cursos</h2>
+                <div class="lista"></div>
+                <button type="button" class="botao contorno mais"></button>
+            </section>
+            <section id="contato" class="contato">
+                <h2>Contato</h2>
+                <p>Acompanhe os cursos e as novidades no perfil da Udemy.</p>
+                <a class="botao" data-perfil>Ver perfil na Udemy</a>
+            </section>
+            <footer>&copy; 2026 Rodrigo Macedo</footer>
+        </main>
+    </div>
+
+    <script src="dados.js"></script>
+    <script src="base.js"></script>
+    <script>
+        criarLista(8, (c) => `
+            <article>
+                ${capa(c)}
+                <div class="texto">
+                    <p class="categoria">${esc(c.categoria)}</p>
+                    <h3>${esc(c.titulo)}</h3>
+                    <p class="descricao">${esc(c.descricao)}</p>
+                    ${coautores(c)}
+                    <div class="linha">${resumo(c)}${link(c)}</div>
+                </div>
+            </article>`);
+    </script>
+</body>
+</html>

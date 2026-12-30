@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+
+# Configurações locais do Claude Code
+.claude/settings.local.json
+
+# Sistema operacional
+Thumbs.db
+desktop.ini
+.DS_Store

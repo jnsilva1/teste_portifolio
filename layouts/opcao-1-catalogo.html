@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opção 1: Catálogo em grade</title>
+    <link rel="stylesheet" href="base.css">
+    <style>
+        section { scroll-margin-top: 60px; }
+        .topo { background: var(--escuro); color: var(--branco); }
+        .topo a:hover { color: #c0a4ff; }
+
+        .apresentacao { background: linear-gradient(135deg, var(--escuro), var(--roxo-escuro)); color: var(--branco); text-align: center; padding: 64px 0; }
+        .apresentacao h1 { font-size: clamp(2.3rem, 7vw, 3.5rem); }
+        .apresentacao p { font-size: 1.15rem; margin: 12px 0 26px; }
+
+        .bloco { padding-top: 56px; }
+        h2 { font-size: 1.8rem; margin-bottom: 20px; }
+        .sobre { display: grid; grid-template-columns: 120px 1fr; gap: 28px; align-items: center; }
+        .foto { display: grid; place-items: center; width: 120px; height: 120px; border-radius: 50%; background: var(--roxo-claro); color: var(--roxo); font-size: 2.3rem; font-weight: 700; }
+        .sobre p { max-width: 65ch; }
+
+        .filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+        .filtros button { font: inherit; background: var(--branco); border: 1px solid var(--borda); border-radius: 20px; padding: 5px 15px; cursor: pointer; }
+        .filtros button span { color: var(--texto-suave); font-size: 0.85em; }
+        .filtros button:hover { border-color: var(--roxo); }
+        .filtros [aria-pressed="true"], .filtros [aria-pressed="true"] span { background: var(--roxo); color: var(--branco); }
+
+        .lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+        article { display: flex; flex-direction: column; overflow: hidden; background: var(--branco); border: 1px solid var(--borda); border-radius: 10px; }
+        article:hover { box-shadow: 0 8px 20px rgb(0 0 0 / 12%); }
+        .conteudo { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; padding: 18px; }
+        .categoria { background: var(--roxo-claro); color: var(--roxo-escuro); font-size: 0.8rem; font-weight: 600; padding: 2px 10px; border-radius: 12px; }
+        h3 { font-size: 1.1rem; }
+        .descricao { font-size: 0.94rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        article .resumo { margin-bottom: 6px; }
+        article .botao { margin-top: auto; }
+        .mais { display: block; margin: 32px auto 0; }
+
+        .contato { background: var(--roxo-claro); border-radius: 10px; text-align: center; padding: 40px 20px; }
+        .contato h2 { margin-bottom: 8px; }
+        .contato p { margin-bottom: 20px; }
+        footer { background: var(--escuro); color: #d1d2d6; text-align: center; padding: 24px; margin-top: 56px; }
+
+        @media (max-width: 600px) {
+            .sobre { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topo">
+        <nav class="container" aria-label="Menu principal">
+            <a class="marca" href="#inicio">Rodrigo Macedo</a>
+            <ul>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="inicio" class="apresentacao">
+            <div class="container">
+                <h1>Rodrigo Macedo</h1>
+                <p>Cursos de IA, automação, Python e dados na Udemy.</p>
+                <a class="botao claro" href="#cursos">Ver cursos</a>
+            </div>
+        </section>
+        <section id="sobre" class="container bloco">
+            <h2>Sobre</h2>
+            <div class="sobre">
+                <div class="foto" aria-hidden="true">RM</div>
+                <p>Instrutor na Udemy com <strong data-info="total_cursos"></strong> cursos publicados e <strong data-info="alunos"></strong> alunos. A nota média é <strong data-info="nota"></strong>, em <strong data-info="avaliacoes"></strong> avaliações.</p>
+            </div>
+        </section>
+        <section id="cursos" class="container bloco">
+            <h2>Cursos</h2>
+            <div class="filtros" role="group" aria-label="Filtrar cursos por categoria"></div>
+            <div class="lista"></div>
+            <button type="button" class="botao contorno mais"></button>
+        </section>
+        <section id="contato" class="container bloco">
+            <div class="contato">
+                <h2>Contato</h2>
+                <p>Acompanhe os cursos e as novidades no perfil da Udemy.</p>
+                <a class="botao" data-perfil>Ver perfil na Udemy</a>
+            </div>
+        </section>
+    </main>
+    <footer>&copy; 2026 Rodrigo Macedo</footer>
+
+    <script src="dados.js"></script>
+    <script src="base.js"></script>
+    <script>
+        criarLista(9, (c) => `
+            <article>
+                ${capa(c)}
+                <div class="conteudo">
+                    <p class="categoria">${esc(c.categoria)}</p>
+                    <h3>${esc(c.titulo)}</h3>
+                    <p class="descricao">${esc(c.descricao)}</p>
+                    ${coautores(c)}
+                    ${resumo(c)}
+                    ${link(c)}
+                </div>
+            </article>`);
+    </script>
+</body>
+</html>

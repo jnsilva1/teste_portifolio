@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfólio dos cursos de Rodrigo Macedo na Udemy: IA, automação, Python e dados.">
+    <title>Portfólio de Cursos | Rodrigo Macedo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="cursos.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header class="topo">
+        <nav class="container" aria-label="Menu principal">
+            <a class="marca" href="#inicio">Rodrigo Macedo</a>
+            <ul>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#cursos">Cursos</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="inicio" class="apresentacao">
+            <div class="container">
+                <h1>Rodrigo Macedo</h1>
+                <p class="cargo" data-perfil="titulo"></p>
+                <p>Cursos de IA, automação, Python e dados na Udemy.</p>
+                <a class="botao botao-claro" href="#cursos">Ver cursos</a>
+            </div>
+        </section>
+
+        <section id="sobre" class="container bloco">
+            <h2>Sobre</h2>
+            <!-- Foto, textos e links do perfil são preenchidos pelo script.js -->
+            <div class="sobre-conteudo">
+                <img class="foto" alt="Foto de Rodrigo Macedo" width="160" height="160">
+                <div class="sobre-texto">
+                    <p data-perfil="descricao"></p>
+                    <p>
+                        São <strong data-estatistica="total_cursos"></strong> cursos publicados e
+                        <strong data-estatistica="alunos"></strong> alunos na Udemy, com nota média
+                        <strong data-estatistica="nota"></strong> em <strong data-estatistica="avaliacoes"></strong> avaliações.
+                    </p>
+                    <ul class="habilidades" aria-label="Habilidades"></ul>
+                </div>
+            </div>
+            <h3 class="titulo-areas">Áreas de ensino</h3>
+            <ul class="areas"></ul>
+        </section>
+
+        <section id="cursos" class="container bloco">
+            <h2>Cursos</h2>
+            <!-- Filtros e cartões são criados pelo script.js com os dados de cursos.js -->
+            <div class="filtros" role="group" aria-label="Filtrar cursos por categoria"></div>
+            <div class="grade-cursos"></div>
+            <button type="button" class="botao botao-contorno mais" hidden>Mostrar mais</button>
+            <noscript><p>Ative o JavaScript para ver a lista ou acesse o perfil na Udemy, abaixo.</p></noscript>
+        </section>
+
+        <section id="contato" class="container bloco">
+            <div class="contato-caixa">
+                <h2>Contato</h2>
+                <p>Acompanhe os cursos na Udemy e as novidades nas redes.</p>
+                <div class="links">
+                    <a class="botao" href="https://www.udemy.com/user/rodrigomacedo5/" target="_blank" rel="noopener">Ver perfil na Udemy</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rodrigo Macedo</p>
+    </footer>
+
+</body>
+</html>
